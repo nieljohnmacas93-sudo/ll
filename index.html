@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A little question 💌</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+:root {
+  --pink: #ff6b9d;
+  --pink-dark: #e8467f;
+  --pink-light: #ffe3ee;
+  --cream: #fff8fb;
+  --purple: #b57edc;
+  --text: #5a2a44;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body { height: 100%; }
+
+body {
+  font-family: "Quicksand", sans-serif;
+  color: var(--text);
+  background: linear-gradient(135deg, #ffd6e7, #e9d5ff 55%, #ffe8d6);
+  background-size: 200% 200%;
+  animation: bgMove 10s ease infinite;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@keyframes bgMove {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+/* ---------- floating hearts ---------- */
+.hearts { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
+.heart-float {
+  position: absolute;
+  bottom: -40px;
+  opacity: 0.7;
+  animation: floatUp linear forwards;
+}
+@keyframes floatUp {
+  to { transform: translateY(-115vh) rotate(25deg); opacity: 0; }
+}
+
+/* ---------- screens ---------- */
+.screen {
+  position: absolute;
+  inset: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  padding: 20px;
+  z-index: 1;
+}
+.screen.active { display: flex; animation: pop 0.6s cubic-bezier(.2, 1.4, .4, 1); }
+
+@keyframes pop {
+  from { transform: scale(0.6); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+/* ---------- envelope ---------- */
+.hint {
+  font-family: "Pacifico", cursive;
+  font-size: 1.6rem;
+  text-align: center;
+  margin-bottom: 40px;
+  color: var(--pink-dark);
+  animation: bob 2s ease-in-out infinite;
+}
+.hint small { font-family: "Quicksand"; font-size: 0.9rem; opacity: 0.7; }
+
+@keyframes bob { 50% { transform: translateY(-8px); } }
+
+.envelope {
+  position: relative;
+  width: 260px;
+  height: 170px;
+  cursor: pointer;
+  transition: transform 0.3s;
+}
+.envelope:hover { transform: scale(1.05) rotate(-2deg); }
+
+.env-back, .env-front {
+  position: absolute;
+  inset: 0;
+  border-radius: 10px;
+}
+.env-back { background: #ff9ec1; box-shadow: 0 15px 30px rgba(232, 70, 127, 0.3); }
+.env-front {
+  background:
+    linear-gradient(to top right, transparent 49%, #ff7fae 50%) left / 50% 100% no-repeat,
+    linear-gradient(to top left, transparent 49%, #ff7fae 50%) right / 50% 100% no-repeat;
+  z-index: 3;
+}
+.env-flap {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 60%;
+  background: #ff7fae;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  transform-origin: top;
+  transition: transform 0.6s 0.2s, z-index 0s 0.4s;
+  z-index: 4;
+}
+.env-letter {
+  position: absolute;
+  left: 12%; right: 12%;
+  top: 8px; height: 85%;
+  background: var(--cream);
+  border-radius: 8px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "Pacifico", cursive;
+  color: var(--pink-dark);
+  transition: transform 0.7s 0.5s;
+}
+.env-seal {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 46px; height: 46px;
+  background: #e8467f;
+  color: #fff;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.4rem;
+  z-index: 5;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+  animation: beat 1.2s infinite;
+  transition: opacity 0.3s;
+}
+@keyframes beat { 50% { transform: translate(-50%, -50%) scale(1.18); } }
+
+.envelope.open .env-flap { transform: rotateX(180deg); z-index: 1; }
+.envelope.open .env-letter { transform: translateY(-110px) scale(1.1); }
+.envelope.open .env-seal { opacity: 0; }
+
+/* ---------- card ---------- */
+.card {
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(10px);
+  border: 3px dashed var(--pink);
+  border-radius: 30px;
+  padding: 36px 28px;
+  max-width: 440px;
+  width: 100%;
+  text-align: center;
+  box-shadow: 0 20px 50px rgba(232, 70, 127, 0.25);
+  position: relative;
+}
+
+.mascot {
+  font-size: 5rem;
+  display: inline-block;
+  animation: wiggle 2s ease-in-out infinite;
+  transition: transform 0.3s;
+}
+.mascot.big { font-size: 6rem; animation: jump 0.8s ease-in-out infinite; }
+
+@keyframes wiggle {
+  0%, 100% { transform: rotate(-6deg); }
+  50% { transform: rotate(6deg); }
+}
+@keyframes jump { 50% { transform: translateY(-18px) scale(1.1); } }
+
+.small-title {
+  font-family: "Pacifico", cursive;
+  color: var(--purple);
+  font-weight: 400;
+  font-size: 1.4rem;
+  margin-top: 6px;
+}
+
+h1 {
+  font-family: "Pacifico", cursive;
+  font-weight: 400;
+  font-size: 2rem;
+  line-height: 1.3;
+  color: var(--pink-dark);
+  margin: 10px 0;
+}
+.yay { font-size: 2.6rem; }
+
+.sub { font-weight: 500; opacity: 0.85; margin-bottom: 22px; min-height: 24px; }
+
+/* ---------- buttons ---------- */
+.buttons {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  align-items: center;
+  min-height: 90px;
+  position: relative;
+}
+
+.btn {
+  font-family: "Quicksand", sans-serif;
+  font-weight: 700;
+  font-size: 1.1rem;
+  border: none;
+  border-radius: 50px;
+  padding: 14px 30px;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.yes {
+  background: linear-gradient(135deg, #ff6b9d, #ff4f8b);
+  color: #fff;
+  box-shadow: 0 8px 20px rgba(255, 79, 139, 0.45);
+  font-size: 1.2rem;
+  transform-origin: center;
+}
+.yes:hover { box-shadow: 0 10px 28px rgba(255, 79, 139, 0.7); }
+
+.no {
+  background: #fff;
+  color: var(--text);
+  border: 2px solid var(--pink);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+}
+.no.runaway { position: fixed; z-index: 50; transition: left 0.25s, top 0.25s, transform 0.2s; }
+
+.from { margin-top: 18px; font-size: 0.9rem; opacity: 0.7; }
+.from span { font-weight: 700; }
+
+/* ---------- yes screen ---------- */
+.pick { font-weight: 700; margin-bottom: 12px; }
+.options { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.opt {
+  font-family: "Quicksand", sans-serif;
+  font-weight: 700;
+  background: var(--pink-light);
+  border: 2px solid transparent;
+  color: var(--text);
+  border-radius: 16px;
+  padding: 12px 8px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+.opt:hover { transform: translateY(-3px) scale(1.04); border-color: var(--pink); }
+.opt.selected { background: var(--pink); color: #fff; }
+
+.result {
+  margin-top: 18px;
+  font-family: "Pacifico", cursive;
+  color: var(--purple);
+  font-size: 1.2rem;
+  min-height: 30px;
+}
+
+#confetti {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 100;
+}
+
+@media (max-width: 480px) {
+  h1 { font-size: 1.6rem; }
+  .yay { font-size: 2.1rem; }
+  .card { padding: 28px 18px; }
+}
+
+</style>
+</head>
+<body>
+  <!-- floating hearts background -->
+  <div class="hearts" id="hearts"></div>
+
+  <!-- STEP 1: envelope -->
+  <section class="screen active" id="envelopeScreen">
+    <p class="hint">hi crush nakoy letter nimo 💌<br /><small>(tap to open)</small></p>
+    <div class="envelope" id="envelope">
+      <div class="env-back"></div>
+      <div class="env-letter">
+        <span>For <b id="toName1">you</b> ✨</span>
+      </div>
+      <div class="env-front"></div>
+      <div class="env-flap"></div>
+      <div class="env-seal">❤</div>
+    </div>
+  </section>
+
+  <!-- STEP 2: the question -->
+  <section class="screen" id="questionScreen">
+    <div class="card">
+      <div class="mascot" id="mascot">🧸</div>
+      <h2 class="small-title"> mahiya man ako sa  <span id="toName2">you</span>,</h2>
+      <h1 id="question">pwede tika maka date?</h1>
+      <p class="sub" id="sub">charot ra oii 🍓</p>
+
+      <div class="buttons" id="buttons">
+        <button class="btn yes" id="yesBtn">Yes 💖</button>
+        <button class="btn no" id="noBtn">No 🥺</button>
+      </div>
+
+      <p class="from">— from <span id="fromName">someone who likes you</span></p>
+    </div>
+  </section>
+
+  <!-- STEP 3: she/he said yes -->
+  <section class="screen" id="yesScreen">
+    <div class="card">
+      <div class="mascot big">🥰</div>
+      <h1 class="yay">yess sanaall papup doll🎉</h1>
+      <p class="sub">wala pa gani pasko pero nag buto buto na akong feelings nimo.</p>
+
+      <p class="pick">Pick our first date:</p>
+      <div class="options" id="options">
+        <button class="opt" data-v="Movie night 🍿">🍿 Movie night ba?</button>
+        <button class="opt" data-v="Coffee &amp; dessert ☕🍰">☕ Coffee &amp; dessert?</button>
+        <button class="opt" data-v="Sunset walk 🌅">🌅 lantaw tag sunset?</button>
+        <button class="opt" data-v="Surprise me 🎁">🎁 Surprise imong gusto?</button>
+      </div>
+
+      <p class="result" id="result"></p>
+    </div>
+  </section>
+
+  <canvas id="confetti"></canvas>
+  <script>
+/* ============================================
+   Personalize it!
+   Option 1: edit the two values below
+   Option 2: use the link like index.html?to=Maria&from=Juan
+   ============================================ */
+const params = new URLSearchParams(location.search);
+const TO_NAME = params.get("to") || "you";            // <-- her/his name
+const FROM_NAME = params.get("from") || "someone who likes you"; // <-- your name
+
+document.getElementById("toName1").textContent = TO_NAME;
+document.getElementById("toName2").textContent = TO_NAME;
+document.getElementById("fromName").textContent = FROM_NAME;
+
+/* ---------- elements ---------- */
+const $ = (id) => document.getElementById(id);
+const envelope = $("envelope");
+const yesBtn = $("yesBtn");
+const noBtn = $("noBtn");
+const mascot = $("mascot");
+const question = $("question");
+const sub = $("sub");
+
+/* ---------- floating hearts ---------- */
+const heartEmojis = ["💖", "💗", "💕", "🌸", "✨", "💞", "🍓"];
+function spawnHeart() {
+  const h = document.createElement("span");
+  h.className = "heart-float";
+  h.textContent = heartEmojis[Math.floor(Math.random() * heartEmojis.length)];
+  h.style.left = Math.random() * 100 + "vw";
+  h.style.fontSize = 14 + Math.random() * 26 + "px";
+  h.style.animationDuration = 6 + Math.random() * 6 + "s";
+  $("hearts").appendChild(h);
+  setTimeout(() => h.remove(), 12000);
+}
+setInterval(spawnHeart, 500);
+
+/* ---------- screen switching ---------- */
+function show(id) {
+  document.querySelectorAll(".screen").forEach((s) => s.classList.remove("active"));
+  $(id).classList.add("active");
+}
+
+/* ---------- 1. open the envelope ---------- */
+envelope.addEventListener("click", () => {
+  envelope.classList.add("open");
+  setTimeout(() => show("questionScreen"), 1600);
+});
+
+/* ---------- 2. the question ---------- */
+const noMessages = [
+  { btn: "Are you sure? 🥺", mascot: "🥺", sub: "Please think again…" },
+  { btn: "Really sure?? 😢", mascot: "😢", sub: "My heart is doing a sad little dance 💔" },
+  { btn: "Pretty please? 🥹", mascot: "🥹", sub: "I'll bring your favorite snack 🍫" },
+  { btn: "Last chance 😭", mascot: "😭", sub: "I'll even say thank you 100 times!" },
+  { btn: "Okay you can't catch me 😜", mascot: "😝", sub: "Just press the pink one already 💖" },
+];
+let noCount = 0;
+let yesScale = 1;
+
+function moveNoButton() {
+  // move it to <body> so it can roam the whole screen (the card's blur effect traps fixed items)
+  if (noBtn.parentElement !== document.body) document.body.appendChild(noBtn);
+  noBtn.classList.add("runaway");
+  const pad = 10;
+  const maxX = window.innerWidth - noBtn.offsetWidth - pad;
+  const maxY = window.innerHeight - noBtn.offsetHeight - pad;
+  noBtn.style.left = Math.max(pad, Math.random() * maxX) + "px";
+  noBtn.style.top = Math.max(pad, Math.random() * maxY) + "px";
+}
+
+function handleNo(e) {
+  e.preventDefault();
+  const msg = noMessages[Math.min(noCount, noMessages.length - 1)];
+  noBtn.textContent = msg.btn;
+  mascot.textContent = msg.mascot;
+  sub.textContent = msg.sub;
+
+  noCount++;
+  yesScale = Math.min(yesScale + 0.22, 2.4); // yes grows each time
+  yesBtn.style.transform = `scale(${yesScale})`;
+  yesBtn.style.margin = `0 ${(yesScale - 1) * 30}px`;
+
+  if (noCount >= 2) moveNoButton(); // after a couple tries, it runs away!
+}
+
+noBtn.addEventListener("click", handleNo);
+noBtn.addEventListener("mouseenter", () => { if (noCount >= 2) moveNoButton(); });
+noBtn.addEventListener("touchstart", handleNo, { passive: false });
+
+/* ---------- 3. YES! ---------- */
+yesBtn.addEventListener("click", () => {
+  show("yesScreen");
+  noBtn.style.display = "none";
+  launchConfetti();
+  for (let i = 0; i < 25; i++) setTimeout(spawnHeart, i * 60);
+});
+
+document.querySelectorAll(".opt").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".opt").forEach((b) => b.classList.remove("selected"));
+    btn.classList.add("selected");
+    $("result").innerHTML = `It's a date: ${btn.dataset.v} 💕<br><small style="font-family:Quicksand">Screenshot this and send it to me!</small>`;
+    launchConfetti(60);
+  });
+});
+
+/* ---------- confetti ---------- */
+const canvas = $("confetti");
+const ctx = canvas.getContext("2d");
+let pieces = [];
+let animating = false;
+
+function resize() {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+}
+window.addEventListener("resize", resize);
+resize();
+
+function launchConfetti(count = 160) {
+  const colors = ["#ff6b9d", "#ffd166", "#b57edc", "#7bdff2", "#ff9ec1", "#ffffff"];
+  for (let i = 0; i < count; i++) {
+    pieces.push({
+      x: Math.random() * canvas.width,
+      y: -20 - Math.random() * canvas.height * 0.4,
+      r: 5 + Math.random() * 7,
+      c: colors[Math.floor(Math.random() * colors.length)],
+      vx: -2 + Math.random() * 4,
+      vy: 2 + Math.random() * 4,
+      rot: Math.random() * Math.PI,
+      vr: -0.2 + Math.random() * 0.4,
+      heart: Math.random() > 0.6,
+    });
+  }
+  if (!animating) { animating = true; requestAnimationFrame(tick); }
+}
+
+function tick() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  pieces.forEach((p) => {
+    p.x += p.vx;
+    p.y += p.vy;
+    p.rot += p.vr;
+    ctx.save();
+    ctx.translate(p.x, p.y);
+    ctx.rotate(p.rot);
+    ctx.fillStyle = p.c;
+    if (p.heart) {
+      ctx.font = p.r * 3 + "px serif";
+      ctx.fillText("❤", 0, 0);
+    } else {
+      ctx.fillRect(-p.r / 2, -p.r / 2, p.r, p.r * 1.6);
+    }
+    ctx.restore();
+  });
+  pieces = pieces.filter((p) => p.y < canvas.height + 30);
+  if (pieces.length) requestAnimationFrame(tick);
+  else { animating = false; ctx.clearRect(0, 0, canvas.width, canvas.height); }
+}
+
+</script>
+</body>
+</html>
